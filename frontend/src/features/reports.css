@@ -1,0 +1,189 @@
+.ng-report,
+.ng-report > *,
+.ng-report .panel > *,
+.ng-report .report-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ng-report .report-row,
+.ng-report label,
+.ng-report .report-actions,
+.ng-report .report-key,
+.ng-report .report-tag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ng-report .report-row {
+  justify-content: space-between;
+}
+.ng-report p,
+.ng-report small,
+.ng-report .report-key,
+.ng-report label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ng-report .report-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ng-report .report-cards h2 {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+.ng-report .report-cards strong {
+  display: block;
+  font-size: 28px;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+.ng-report .report-tag,
+.ng-report .btn[aria-pressed="true"] {
+  color: #34d399;
+  background: #34d39910;
+  border: 1px solid #34d39955;
+}
+.ng-report .report-tag {
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+.ng-report .report-item,
+.ng-report details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.ng-report summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+.ng-report pre {
+  white-space: pre-wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ng-report .report-key span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #8698bb;
+  margin-right: 6px;
+}
+.ng-report .report-key span:last-child::before {
+  background: #34d399;
+}
+.ng-report .report-kicker {
+  color: #adcbff;
+  font: 600 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.ng-report .report-share {
+  margin-top: 12px;
+  height: 5px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ng-report .report-share > div {
+  background: #98baff;
+  height: 100%;
+}
+.ng-report .report-plot {
+  display: grid;
+  grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.ng-report .report-plot > * {
+  min-width: 0;
+}
+.ng-report .report-totals {
+  display: grid;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ng-report .report-totals strong {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(30px, 3vw, 50px);
+  letter-spacing: -0.04em;
+}
+.ng-report .report-tag {
+  color: #adcbff;
+  border-color: #adcbff45;
+  background: #adcbff0a;
+}
+.ng-report .report-edition {
+  padding: clamp(20px, 3vw, 48px);
+  border-top: 3px solid #adcbff;
+  background: linear-gradient(130deg, #172233, var(--panel) 65%);
+}
+.ng-report .report-edition h2 {
+  max-width: 32ch;
+  font-size: clamp(28px, 3.4vw, 56px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 10px 0 0;
+}
+.ng-report .report-deck {
+  font-size: clamp(16px, 1.35vw, 21px);
+}
+.ng-report .report-columns {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.ng-report .report-columns p {
+  font-size: 15px;
+  margin-top: 7px;
+}
+.ng-report .report-item > div {
+  flex: 1 1 260px;
+}
+@media (max-width: 1160px) {
+  .ng-report .report-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 920px) {
+  .ng-report .report-columns,
+  .ng-report .report-plot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ng-report .report-totals {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+@media (max-width: 540px) {
+  .ng-report .report-item > div {
+    flex: auto;
+  }
+  .ng-report .report-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ng-report .report-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .ng-report .report-actions {
+    gap: 6px;
+  }
+}

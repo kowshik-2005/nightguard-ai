@@ -1,0 +1,191 @@
+.ct-root,
+.ct-root fieldset,
+.ct-launch,
+.ct-dialog,
+.ct-summary {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ct-root {
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+}
+.ct-root fieldset {
+  border: 0;
+  padding: 0;
+  margin: 16px 0 0;
+  justify-items: stretch;
+}
+.ct-root fieldset:disabled {
+  opacity: 0.68;
+}
+.ct-root h2,
+.ct-dialog h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.ct-root small,
+.ct-dialog small,
+.ct-dialog p,
+.ct-root .mono,
+.ct-dialog .mono {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+.ct-line,
+.ct-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ct-line {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ct-line strong,
+.ct-launch strong,
+.ct-tasks span {
+  color: #34d399;
+}
+.ct-modes,
+.ct-fields,
+.ct-tasks {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+}
+.ct-modes button,
+.ct-tasks label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #080d1180;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+.ct-modes button {
+  flex-wrap: wrap;
+  align-content: start;
+}
+.ct-modes button small {
+  width: 100%;
+  text-transform: none;
+}
+.ct-modes button svg:last-of-type,
+.ct-tasks span {
+  margin-left: auto;
+}
+.ct-modes button svg:first-child {
+  margin-left: 0;
+}
+.ct-modes button[aria-pressed="true"],
+.ct-modes button:enabled:hover,
+.ct-tasks label:has(:checked) {
+  border-color: #34d39980;
+  color: #34d399;
+  background: #34d3990c;
+}
+.ct-fields label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 0;
+}
+.ct-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 40px;
+  color-scheme: dark;
+}
+.ct-root input {
+  accent-color: #34d399;
+}
+.ct-tasks input {
+  margin: 0;
+  height: 16px;
+  width: 16px;
+}
+.ct-root .ct-danger,
+.ct-root [role="alert"],
+.ct-dialog [role="alert"] {
+  color: #fca5a5;
+}
+.ct-summary,
+.ct-launch {
+  padding: 16px;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #06090c66;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ct-root .ct-summary,
+.ct-launch {
+  margin-top: 16px;
+}
+.ct-launch strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ct-launch code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.ct-overlay,
+.ct-dialog {
+  position: fixed;
+  z-index: 1000;
+}
+.ct-overlay {
+  inset: 0;
+  background: #020407bc;
+  backdrop-filter: blur(5px);
+}
+.ct-dialog {
+  z-index: 1001;
+  box-sizing: border-box;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(490px, 92vw);
+  max-height: 90dvh;
+  overflow: auto;
+  background: var(--panel);
+  box-shadow: 0 24px 90px #0009;
+}
+.ct-dialog .ct-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 540px) {
+  .ct-modes,
+  .ct-tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ct-modes button,
+  .ct-tasks label {
+    padding: 10px;
+    gap: 6px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .ct-fields {
+    grid-template-columns: 1fr;
+  }
+}

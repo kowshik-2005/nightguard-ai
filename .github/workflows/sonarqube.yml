@@ -1,0 +1,111 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+env:
+  REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  coverage:
+    outputs:
+      artifact: ${{ steps.reports.outputs.artifact-id }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies and run both unit suites
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          npm ci
+          npm --prefix frontend ci
+          npm run test:coverage
+          npm --prefix frontend run test:coverage
+      - name: Resolve LCOV paths from the repository root
+        run: |
+          mv coverage/lcov.info coverage/backend.info
+          sed 's|^SF:|SF:frontend/|' frontend/coverage/lcov.info > coverage/frontend.info
+          for report in coverage/backend.info coverage/frontend.info; do
+            grep -q '^SF:' "$report"
+            grep -Eq '^DA:[0-9]+,[1-9]' "$report"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        id: reports
+        with:
+          name: lcov-${{ env.REVISION }}-${{ github.run_attempt }}
+          path: |
+            coverage/backend.info
+            coverage/frontend.info
+          if-no-files-found: error
+          retention-days: 1
+
+  sonarqube:
+    name: SonarQube
+    needs: coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.coverage.outputs.artifact }}
+          merge-multiple: true
+          path: coverage
+      - name: Verify analysis inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test -s coverage/backend.info
+          test -s coverage/frontend.info
+      - name: Cache SonarQube packages
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        id: auth
+        with:
+          project-key: kowshik-2005_nightguard-ai
+          sonar-region: eu
+          export-env: 'false'
+      - name: Verify OIDC project binding
+        env:
+          ORGANIZATION: ${{ steps.auth.outputs.organization }}
+          PROJECT: ${{ steps.auth.outputs.project-key }}
+        run: |
+          test "$ORGANIZATION" = kowshik-2005
+          test "$PROJECT" = kowshik-2005_nightguard-ai
+      - name: SonarQube Scan and quality gate
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ steps.auth.outputs.sonar-token }}
+        with:
+          args: >-
+            -Dsonar.organization=${{ steps.auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+            -Dsonar.scm.revision=${{ env.REVISION }}
+            -Dsonar.qualitygate.wait=true
+      - name: Record gated commit and compute task
+        run: |
+          task=$(awk -F= '$1 == "ceTaskId" {print $2}' .scannerwork/report-task.txt)
+          [[ "$task" =~ ^[A-Za-z0-9_-]+$ ]]
+          echo "SonarQube gate passed for commit $REVISION (task $task)." >> "$GITHUB_STEP_SUMMARY"

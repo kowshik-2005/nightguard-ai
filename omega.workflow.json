@@ -1,0 +1,194 @@
+{
+  "id": "nightguard-ai-workflow",
+  "name": "NightGuard AI Workflow",
+  "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.",
+  "entryNodeIds": [
+    "input"
+  ],
+  "outputNodeId": "final",
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "input",
+      "label": "User input",
+      "description": "Initial request or multimodal turn."
+    },
+    {
+      "id": "agent",
+      "kind": "agent",
+      "label": "NightGuard AI",
+      "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.",
+      "config": {
+        "agent": {
+          "id": "nightguard-ai",
+          "name": "NightGuard AI",
+          "instructions": "Operate as Autonomous Software Maintenance Team Agent. User goal: Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.. Convert each request into an explicit plan before using tools. Assemble cited context from memory and attached files before making decisions. Prefer deterministic workflow steps for routing, checks, approvals, and finalization. Use tools only when their output is needed and summarize the evidence they return. Escalate or ask for approval before risky, irreversible, external, or policy-sensitive actions. For terminal work, inspect first, edit minimally, run targeted verification, and preserve unrelated user changes.",
+          "model": "echo",
+          "description": "Engineering agent generated from builder brief. Signals: terminal. Brief: Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.",
+          "modalities": [
+            "text",
+            "file",
+            "event"
+          ],
+          "memory": {
+            "enabled": true,
+            "scopes": [
+              "agent",
+              "workspace",
+              "session"
+            ],
+            "kinds": [
+              "semantic",
+              "procedural",
+              "episodic"
+            ],
+            "topK": 12,
+            "contextBudget": 1800,
+            "writeUserMessages": false,
+            "writeAssistantMessages": false,
+            "tags": [
+              "engineering",
+              "terminal"
+            ]
+          },
+          "learning": {
+            "mode": "supervised",
+            "minConfidence": 0.84,
+            "promoteAfter": 4,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "code-review"
+            ]
+          },
+          "sandbox": {
+            "mode": "docker",
+            "image": "sha256:dba9e3fa8d514fdf0a1613121153c664921c1afc95027e234d1f89f7b266a3ec",
+            "root": ".omega/workspace",
+            "network": "none",
+            "timeoutMs": 120000,
+            "inheritEnv": false,
+            "containerWorkspaceRoot": "/workspace",
+            "commandAllowlist": [
+              "node"
+            ]
+          },
+          "guardrails": [
+            {
+              "id": "no-secrets",
+              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+              "severity": "block",
+              "builtin": "secrets"
+            },
+            {
+              "id": "preserve-user-work",
+              "description": "Never revert unrelated user changes or delete unverified files.",
+              "severity": "block"
+            },
+            {
+              "id": "test-before-finish",
+              "description": "Run relevant verification before declaring completion.",
+              "severity": "block"
+            }
+          ],
+          "metadata": {
+            "omegaBuilderBrief": {
+              "source": "brief-compiler",
+              "brief": "Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.",
+              "category": "engineering",
+              "signals": [
+                "terminal"
+              ],
+              "tools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list"
+              ],
+              "skills": [
+                "repo-inspection",
+                "test-driven-debugging"
+              ],
+              "handoffs": [],
+              "recommendedTools": [
+                "terminal_exec",
+                "terminal_read",
+                "terminal_write",
+                "terminal_list"
+              ],
+              "recommendedSkills": [
+                "repo-inspection",
+                "test-driven-debugging"
+              ],
+              "recommendedHandoffs": [],
+              "guardrails": [
+                "no-secrets",
+                "preserve-user-work",
+                "test-before-finish"
+              ]
+            },
+            "omegaInit": {
+              "source": "omega init",
+              "brief": "Autonomous software maintenance agent team that investigates repository issues, delegates repairs to Tirion, verifies changes using tests and SonarQube, persists execution checkpoints, and generates morning reports for human review.",
+              "generatedAt": "2026-12-17T10:30:45.897Z",
+              "sandboxMode": "docker"
+            },
+            "omegaSchemaVersion": "2026-05-25",
+            "omegaSchemaArtifactKind": "agent_spec"
+          },
+          "tools": [
+            "terminal_exec",
+            "terminal_read",
+            "terminal_write",
+            "terminal_list"
+          ],
+          "skills": [
+            "repo-inspection",
+            "test-driven-debugging"
+          ]
+        }
+      }
+    },
+    {
+      "id": "final",
+      "kind": "output",
+      "label": "Final output",
+      "description": "Stable workflow result returned to callers.",
+      "config": {
+        "inputFrom": "nodes.agent"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "input-agent",
+      "source": "input",
+      "target": "agent",
+      "kind": "next"
+    },
+    {
+      "id": "agent-final",
+      "source": "agent",
+      "target": "final",
+      "kind": "next"
+    }
+  ],
+  "metadata": {
+    "source": "omega-init",
+    "agentId": "nightguard-ai",
+    "modalities": [
+      "text",
+      "file",
+      "event"
+    ],
+    "tools": [],
+    "skills": [],
+    "handoffs": [],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "workflow"
+  }
+}

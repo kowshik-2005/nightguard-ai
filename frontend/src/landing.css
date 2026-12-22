@@ -1,0 +1,487 @@
+.landing {
+  --mint: #69f6be;
+  --line: #ffffff1c;
+  --muted: #a3b3af;
+  --mono: "Geist Mono Variable", monospace;
+  color: #f1f7f5;
+  background:
+    radial-gradient(ellipse 55% 32% at 78% 12%, #08221d80, transparent), #060a0b;
+  overflow: clip;
+  text-align: left;
+  line-height: 1.5;
+}
+.landing *,
+.landing *::before,
+.landing *::after {
+  box-sizing: border-box;
+}
+.landing :is(h1, h2, h3, p, dl, dd) {
+  margin: 0;
+}
+.landing :is(header, main, footer) {
+  width: min(88%, 1320px);
+  margin: auto;
+}
+.landing
+  :is(
+    header,
+    footer,
+    nav,
+    a,
+    .ng-actions,
+    .ng-bar,
+    .ng-kicker,
+    .ng-preview span,
+    .ng-results em
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.landing :is(header, footer) {
+  justify-content: space-between;
+  height: 84px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.landing nav {
+  gap: clamp(18px, 3vw, 48px);
+  color: #bac5c1;
+}
+.landing a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.landing a:hover {
+  color: var(--mint);
+}
+.landing :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 5px;
+}
+.landing .ng-brand {
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.055em;
+}
+.landing .ng-brand img {
+  width: 33px;
+}
+.landing header > a:last-child {
+  border-radius: 9px;
+  border: 1px solid #ffffff35;
+  padding: 10px 16px;
+}
+.landing .ng-hero {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: clamp(48px, 5vw, 80px) 0 clamp(56px, 6vw, 96px);
+}
+.landing .ng-copy {
+  position: relative;
+  z-index: 1;
+}
+.landing .ng-kicker,
+.landing .ng-caption b,
+.landing small,
+.landing .ng-orbit button {
+  text-transform: uppercase;
+  letter-spacing: 0.105em;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--mint);
+}
+.landing .ng-kicker span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 14px #4af9a7;
+}
+.landing h1 {
+  margin: 30px 0 24px;
+  font-size: clamp(58px, 7.05vw, 106px);
+  line-height: 0.99;
+  letter-spacing: -0.077em;
+  font-weight: 550;
+}
+.landing em {
+  color: var(--mint);
+  font-style: normal;
+}
+.landing h1 em {
+  background: linear-gradient(115deg, #abffdb, #32eaa9 76%);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+.landing p,
+.landing dd {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.landing .ng-copy p {
+  max-width: 455px;
+  font-size: clamp(17px, 1.35vw, 20px);
+}
+.landing .ng-actions {
+  margin-top: 35px;
+  gap: 28px;
+  font-size: 14px;
+}
+.landing .ng-launch {
+  width: fit-content;
+  justify-content: center;
+  font-size: 15px;
+  background: var(--mint);
+  color: #032219;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  padding: 15px 21px;
+  border-radius: 9px;
+  box-shadow: 0 0 34px #38ffa313;
+}
+.landing .ng-launch:hover {
+  background: #a2ffda;
+  color: #032219;
+}
+.landing .ng-figure {
+  width: 113%;
+  margin: -6% 0 -2% -4%;
+}
+.landing .ng-orbit {
+  position: relative;
+}
+.landing .ng-orbit svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+  mask-image: radial-gradient(ellipse, black 64%, transparent 76%);
+}
+.landing .ng-orbit img {
+  position: absolute;
+  width: 11%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 20px #34ffbc65);
+}
+.landing .ng-orbit button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #b6d4ca;
+  background: #081311ed;
+  border: 1px solid #92ffda30;
+  padding: 6px 11px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: clamp(10px, 0.8vw, 12px);
+}
+.landing .ng-orbit button:is(:hover, [aria-pressed="true"]) {
+  color: #92ffd4;
+  border-color: #62ffbba8;
+  box-shadow: 0 0 24px #42efad26;
+}
+.landing .ng-caption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: -2% auto 0;
+  max-width: 355px;
+  min-height: 66px;
+}
+.landing .ng-caption b {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.landing .ng-preview {
+  border: 1px solid #b2f7e23b;
+  background: linear-gradient(125deg, #111d1d, #0a1012 58%);
+  border-radius: 16px;
+  box-shadow: 0 -10px 100px #38ffc00a;
+  font-size: 14px;
+}
+.landing .ng-bar {
+  padding: 18px 26px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.landing small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.landing .ng-policy {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.landing .ng-showcase {
+  padding-top: 52px;
+  scroll-margin-top: 14px;
+}
+.ng-story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 5%;
+  margin: 10px 0 38px;
+}
+.landing .ng-story h2 {
+  margin: 0;
+}
+.ng-story p {
+  max-width: 48ch;
+}
+.ng-showcase .ng-preview {
+  overflow: hidden;
+  background: #10161b;
+}
+.ng-showcase .ng-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ng-showcase .ng-bar > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ng-showcase button {
+  color: #c4d0d7;
+  font-size: 14px;
+  padding: 9px 13px;
+  border-radius: 6px;
+}
+.ng-showcase button:hover {
+  background: #1c2731;
+}
+.ng-showcase button[aria-pressed="true"] {
+  background: #17362f;
+  color: #85f6cf;
+}
+.landing .ng-showcase small {
+  font-size: 12px;
+}
+.ng-screen {
+  aspect-ratio: 1440/940;
+  display: grid;
+  place-items: center;
+  background: #090c10;
+}
+.ng-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing .ng-agents > div {
+  position: relative;
+}
+.landing .ng-agents > div > svg {
+  padding: 12px;
+  width: 54px;
+  height: 54px;
+  border: 1px solid #386055;
+  border-radius: 15px;
+  background: #112722;
+}
+.landing .ng-agents > div:not(:last-child):after {
+  position: absolute;
+  content: "";
+  top: 27px;
+  left: 72px;
+  right: -14%;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #447267 0 6px,
+    transparent 6px 10px
+  );
+}
+.landing .ng-section h2 {
+  max-width: 18ch;
+}
+.landing .ng-end h2 {
+  margin-bottom: 28px;
+}
+@media (max-width: 760px) {
+  .ng-story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 18px 0 24px;
+  }
+  .landing .ng-agents > div:after {
+    display: none;
+  }
+  .ng-showcase button {
+    font-size: 12px;
+    padding: 9px 5px;
+  }
+  .landing .ng-showcase .ng-bar {
+    padding: 12px 8px;
+  }
+  .landing .ng-showcase small {
+    padding-left: 5px;
+  }
+  .landing .ng-agents {
+    margin-top: 36px;
+  }
+}
+@media (max-width: 640px) {
+  .ng-screen {
+    aspect-ratio: 390/940;
+  }
+}
+.landing h2 {
+  font-size: clamp(40px, 4.6vw, 70px);
+  line-height: 1.06;
+  font-weight: 530;
+  letter-spacing: -0.065em;
+  margin-top: 20px;
+}
+.landing .ng-preview h2 {
+  font-size: clamp(28px, 3vw, 46px);
+  margin: 16px 0;
+}
+.landing .ng-evidence span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.landing .ng-results > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+.landing .ng-results > div + div {
+  border-top: 1px solid var(--line);
+}
+.landing .ng-results strong {
+  color: #ffac96;
+  font-weight: 400;
+}
+.landing .ng-section {
+  padding: clamp(80px, 9vw, 150px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.landing .ng-agents {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  margin-top: 64px;
+}
+.landing .ng-agents svg,
+.landing .ng-bar svg {
+  color: var(--mint);
+}
+.landing h3,
+.landing dt {
+  font-size: 25px;
+  letter-spacing: -0.04em;
+  font-weight: 540;
+  margin: 20px 0 8px;
+}
+.landing .ng-policy {
+  align-items: start;
+}
+.landing dt {
+  margin-top: 0;
+  font-size: 22px;
+}
+.landing dl div + div {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.landing .ng-end {
+  text-align: center;
+  padding: 105px 0;
+  background: radial-gradient(ellipse at bottom, #0c362b, transparent 68%);
+}
+.landing .ng-end a {
+  margin: 32px auto 0;
+}
+.landing footer {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+}
+@media (max-width: 940px) {
+  .landing header > nav[aria-label] {
+    display: none;
+  }
+  .landing .ng-actions {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .landing .ng-figure {
+    width: 108%;
+    margin-left: -2%;
+  }
+  .landing .ng-orbit button {
+    font-size: 9px;
+    padding: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .landing header {
+    height: 70px;
+  }
+  .landing .ng-brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .landing .ng-brand img {
+    width: 26px;
+  }
+  .landing header > a:last-child {
+    padding: 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .landing :is(.ng-hero, .ng-evidence, .ng-agents, .ng-policy) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .landing h1 {
+    font-size: clamp(47px, 13.4vw, 84px);
+  }
+  .landing .ng-figure {
+    width: min(105%, 520px);
+    margin: 0 auto;
+    justify-self: center;
+  }
+  .landing .ng-caption {
+    margin-top: 8px;
+  }
+  .landing .ng-orbit button {
+    letter-spacing: 0.04em;
+  }
+  .landing .ng-actions {
+    font-size: 13px;
+  }
+  .landing .ng-launch {
+    font-size: 14px;
+    padding: 14px;
+  }
+  .landing .ng-bar {
+    flex-wrap: wrap;
+    padding: 18px;
+    font-size: 13px;
+  }
+  .landing .ng-evidence {
+    padding: 18px;
+    font-size: 13px;
+    gap: 14px;
+  }
+  .landing .ng-evidence span {
+    font-size: 11px;
+  }
+  .landing .ng-end {
+    padding: 76px 0;
+  }
+}

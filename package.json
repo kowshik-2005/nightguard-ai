@@ -1,0 +1,38 @@
+{
+  "name": "nightguard-ai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "start": "node --input-type=module -e \"import { loadPolicy } from './scripts/sandbox-policy.mjs'; loadPolicy()\" && tsx quickstart.ts",
+    "shift": "tsx scripts/shift-cli.ts",
+    "mission": "tsx scripts/mission-cli.ts",
+    "gates": "tsx scripts/gates.ts",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "engineering": "tsx scripts/engineering-cli.ts",
+    "control": "tsx scripts/control-cli.ts",
+    "operator": "tsx scripts/operator.ts",
+    "test": "node --import tsx --test --test-concurrency=1 scripts/baseline.test.mjs scripts/tools.test.mjs scripts/mission.test.mjs scripts/gate.test.mjs scripts/operations.test.mjs scripts/worker.test.mjs scripts/scanner.test.mjs scripts/soak.test.mjs scripts/control.test.mjs scripts/intelligence.test.mjs scripts/engineering.test.mjs scripts/scheduler.test.mjs scripts/gateway.test.mjs scripts/flight.test.mjs scripts/engines.test.mjs scripts/adapters.test.mjs scripts/evidence.test.mjs scripts/control-actions.test.mjs scripts/shift.test.mjs scripts/loop.test.mjs",
+    "test:coverage": "c8 --reporter=lcovonly --reports-dir=coverage --include=scripts/** --exclude=**/*.test.mjs --include=quickstart.ts --include=skills.ts --include=tools.ts npm test",
+    "test:docker": "node --import tsx --test --test-concurrency=1 scripts/docker.test.mjs scripts/tools-docker.test.mjs scripts/mission-docker.test.mjs scripts/delegation.test.mjs scripts/proof-docker.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate": "omega validate --spec omega.agent.json --json",
+    "workflow": "tsx scripts/workflow.ts",
+    "framework": "omega framework check .omega/framework/*/omega.framework.json --json",
+    "check:scaffold": "tsx scripts/check-scaffold.ts",
+    "prepack": "npm run check:scaffold"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2",
+    "gpt-tokenizer": "4.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "c8": "12.0.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

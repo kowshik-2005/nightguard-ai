@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+test-results-*/
+playwright-report/
+screenshots/*
+# Only the five fixture views not already published in src/preview-*.
+!screenshots/fixture-1440-[02367].png
+src/preview-*.png
+# The six illustrative landing-page assets are production inputs.
+!src/preview-1440-[145].png
+!src/preview-390-[145].png
+.env*

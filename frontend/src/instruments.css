@@ -1,0 +1,183 @@
+.ng-sigil {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: var(--accent);
+  stroke-linejoin: round;
+}
+.ng-sigil[data-tone="inactive"] {
+  color: #a1b2c7;
+}
+.ng-sigil[data-tone="selected"],
+.ng-sigil[data-tone="verified"] {
+  color: #8af6cf;
+}
+.ng-sigil[data-tone="running"] {
+  color: #95cfff;
+}
+.ng-sigil[data-tone="failed"] {
+  color: #ff9898;
+}
+.ng-sigil[data-tone="blocked"] {
+  color: #ffcc86;
+}
+.ng-caption small {
+  display: block;
+  font: 11px var(--mono);
+  color: #aab7c6;
+  margin-top: 7px;
+}
+.shell nav a {
+  position: relative;
+}
+.shell nav .nav-beacon {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 3px;
+  border-radius: 3px;
+  background: #6ef2c3;
+}
+.hypotheses {
+  border-left: 1px solid #49687a;
+  margin: 0 0 0 7px;
+  padding-left: 18px;
+}
+.hypotheses details {
+  position: relative;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #0b1118;
+  margin-bottom: 8px;
+}
+.hypotheses details:before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -19px;
+  width: 18px;
+  border-top: 1px solid #49687a;
+}
+.hypotheses details[open] {
+  border-color: #377e6e;
+}
+.hypotheses summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.hypotheses details p {
+  margin: 10px 0;
+}
+.split-handle {
+  display: none;
+}
+@media (min-width: 1041px) {
+  .shell :is(.wb-grid, .wb-repair) {
+    grid-template-columns: minmax(0, calc(var(--pane) - 12px)) 24px minmax(
+        0,
+        1fr
+      );
+    gap: 0;
+  }
+  .shell .split-handle:focus-visible {
+    outline: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+  }
+  .split-handle:focus-visible svg {
+    outline: 2px solid var(--accent);
+    border-radius: 5px;
+  }
+  .split-handle {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+    touch-action: none;
+    background: linear-gradient(var(--line), var(--line)) center / 1px 100%
+      no-repeat;
+    color: #91a5b8;
+  }
+  .split-handle svg {
+    background: var(--surface-deep);
+    height: 36px;
+  }
+  .split-handle:is(:hover, :focus-visible, :active) {
+    color: var(--accent);
+    background-image: linear-gradient(var(--accent), var(--accent));
+  }
+}
+.wb-trace .scroll-list .event {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 62px;
+}
+.wb-trace .event[aria-pressed="true"] {
+  content-visibility: visible;
+}
+@keyframes ng-enter {
+  from {
+    opacity: 0.45;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ng-focus {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell {
+    transition: grid-template-columns 0.18s ease;
+  }
+  .shell aside {
+    transition: width 0.18s ease;
+  }
+  .shell .surface {
+    transition: margin-left 0.18s ease;
+  }
+  .shell :is(.rail-icon, .as-station, nav a, .wb-row, .btn),
+  .commands button {
+    transition:
+      color 0.14s,
+      background-color 0.14s,
+      border-color 0.14s,
+      box-shadow 0.14s;
+  }
+  .shell .rail a:hover .rail-icon {
+    translate: 0 -2px;
+  }
+  .rail-icon {
+    transition: translate 0.14s ease;
+  }
+  .shell [role="alert"],
+  .shell details[open] > :not(summary),
+  .shell .wb-comparison,
+  .shell .passport-face,
+  .shell .wb-history,
+  .shell .recharts-wrapper,
+  .modal .commands,
+  .ct-dialog,
+  .shell .notice {
+    animation: ng-enter 0.19s ease-out both;
+  }
+  .shell .skeleton:after {
+    animation: ng-focus 0.8s ease-in-out alternate 4;
+  }
+  .wb-row[aria-pressed="true"] .wb-track i {
+    animation: ng-focus 0.16s ease-out;
+  }
+}
+@media (max-width: 620px) {
+  .rail-icon .ng-sigil {
+    width: 19px;
+    height: 19px;
+  }
+}

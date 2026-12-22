@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "availableSecrets": [],
+  "receipts": {
+    "workflowRun": "trace_bcb40fa8-fad5-4779-a71c-cec1b52d1c52",
+    "evalResult": "nightguard-ai-smoke-eval",
+    "simulationResult": "nightguard-ai-operator-rehearsal",
+    "release": false
+  },
+  "notes": [
+    "RC1 local SDK Echo only: workflow_run_055b6aff-1cdf-4b85-a903-29cee5e6e47c, trace_d9d3cf34-7dff-4b4d-b8ad-ee4bbb8af182; same eval and simulation IDs as above. No promotion.",
+    "Store receipt refs only; never store secret values here.",
+    "Eval and simulation IDs are SDK Echo suite/scenario result IDs, not unique production runs or release evidence.",
+    "Set availableSecrets to env var names only after credential availability is verified.",
+    "Receipts may be booleans, string refs, or objects with status/ref/evidenceRefs."
+  ]
+}
