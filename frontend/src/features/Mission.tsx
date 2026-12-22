@@ -265,7 +265,7 @@ export default function Mission() {
             />
           </label>
           <div className="actions">
-            <button className="btn">Load schedule</button>
+            <button type="submit" className="btn">Load schedule</button>
             {schedule.data && (
               <Status
                 value={schedule.data.stalled ? "Stalled" : schedule.data.state}

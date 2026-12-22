@@ -42,7 +42,7 @@ const model = z.object({
     .regex(/^[a-zA-Z0-9][\w.-]{0,95}$/)
     .refine(
       (x) =>
-        !/^(?:sk-|gh[pousr]_|github_pat_|AKIA)|secret|password|token/i.test(x),
+        !/(?:^(?:sk-|gh[pousr]_|github_pat_|AKIA))|secret|password|token/i.test(x),
     ),
   requests: z.literal(1),
   latencyMs: z.number().nonnegative(),
@@ -399,7 +399,7 @@ function ordered(v: unknown): unknown {
   if (v && typeof v === "object")
     return Object.fromEntries(
       Object.keys(v)
-        .sort()
+        .sort((a, b) => a.localeCompare(b, "en"))
         .map((k) => [k, ordered((v as Record<string, unknown>)[k])]),
     );
   return v;

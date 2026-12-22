@@ -63,6 +63,12 @@ export function manifestFile(name: string) {
   return text;
 }
 
+// Cursor offsets use the original UTF-16 path order, independent of host locale.
+function comparePaths(a: string, b: string) {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
 const approved = ['package.json', 'omega.eval.json', 'omega.simulation.json', 'quickstart.ts', 'README.md'];
 export type Approval = (change: Readonly<{path: string; prior: string; sha256: string; bytes: number}>) => Promise<boolean>;
 
@@ -96,9 +102,9 @@ export function workspace() {
   }
   function list(path: string) {
     requireSafe(['.', 'scratch', 'artifacts'].includes(path));
-    if (path === '.') return [...approved, 'scratch', 'artifacts'].sort();
+    if (path === '.') return [...approved, 'scratch', 'artifacts'].sort(comparePaths);
     verify();
-    return [...files.keys()].filter(p => p.startsWith(path + '/')).map(p => p.slice(path.length + 1)).sort();
+    return [...files.keys()].filter(p => p.startsWith(path + '/')).map(p => p.slice(path.length + 1)).sort(comparePaths);
   }
   function current(path: string) {
     verify();

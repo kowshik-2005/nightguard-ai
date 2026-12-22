@@ -194,6 +194,21 @@ it("preserves blocked evidence without echoing free text or inventing a passport
   expect(p.events[0].utc).toBe(utc);
   expect(JSON.stringify(p)).not.toContain("PRIVATE_VALUE");
 });
+it("rejects credential prefixes and embedded sensitive words without blocking internal sk-", async () => {
+  const report = (model: string) => projectReport("daily", day, {
+    ...blocked,
+    engineering: { ...blocked.engineering, measuredRequests: 1 },
+    rows: [{ ...row, model: {
+      provider: "tirion-openai", model, requests: 1, latencyMs: 12,
+      fallback: false, usage: null,
+    } }],
+  });
+  expect(JSON.stringify(await report("task-mini"))).toContain("task-mini");
+  for (const name of ["sk-demo", "ghp_demo", "github_pat_demo", "AKIA-demo", "xSecret", "xPASSWORDy", "xToken"]) {
+    await expect(report(name)).rejects.toThrow();
+  }
+});
+
 it("does not count pressure samples as work or as attempted missions", async () => {
   const p = await projectReport("shift", id, fixtureShift);
   expect(p.events.map((e) => e.kind)).toEqual(["configured", "pressure"]);

@@ -36,7 +36,7 @@ export function completion(s: Shift, events: Entry[]): 'completed' | 'review_req
 export const isId = (value: string) => typeof value === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);
 export function validate(input: unknown): Policy {
   const p = input as Policy;
-  requireSafe(p && Object.keys(p).sort().join() === 'costMicros,hours,mode,objective,repository,requests,risk,start,tasks');
+  requireSafe(p && Object.keys(p).sort((a, b) => a.localeCompare(b, 'en')).join() === 'costMicros,hours,mode,objective,repository,requests,risk,start,tasks');
   requireSafe(modes.includes(p.mode) && p.repository === 'nightguard-local' && ['inspect','maintain'].includes(p.objective));
   requireSafe(typeof p.start === 'string' && new Date(p.start).toISOString() === p.start && [6,8,12].includes(p.hours));
   requireSafe(Number.isInteger(p.risk) && p.risk >= 0 && p.risk <= 100 && Array.isArray(p.tasks) && p.tasks.length && p.tasks.length <= 4);

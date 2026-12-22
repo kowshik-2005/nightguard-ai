@@ -93,7 +93,7 @@ export async function delegateVersion(base: string, fixture?: keyof typeof cases
     const box = new DockerSandbox({ ...policy, root, memory: '512m', cpus: 1 });
     const result = await box.run({ command: 'node', args: ['launcher.cjs', fixture === undefined ? 'tirion' : 'contract'], stdin: prompt, timeoutMs: 75000 });
     requireSafe(!result.timedOut && result.exitCode === 0 && !result.stderr && result.stdout.length <= 4096);
-    requireSafe(isDeepStrictEqual(readdirSync(root).sort(), [...staged.keys()].sort()));
+    requireSafe(isDeepStrictEqual(readdirSync(root).sort((a, b) => a.localeCompare(b, 'en')), [...staged.keys()].sort((a, b) => a.localeCompare(b, 'en'))));
     for (const [name, text] of staged) {
       const path = join(root, name);
       requireSafe(lstatSync(path).mode === stats.get(name) && readStaged(root, name) === text);

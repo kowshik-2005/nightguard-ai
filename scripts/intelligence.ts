@@ -19,7 +19,7 @@ function inventory() {
     paths.push(`scripts/${entry.name}`);
   }
   requireSafe(paths.length <= 256);
-  return paths.sort();
+  return paths.sort((a, b) => a.localeCompare(b, 'en'));
 }
 
 function resolveLocal(from: string, specifier: string, paths: Set<string>) {
@@ -67,7 +67,7 @@ function analyze(path: string, text: string, paths: Set<string>) {
     ts.forEachChild(node, visit);
   }
   visit(file);
-  return { dependencies: [...dependencies].sort(), terms };
+  return { dependencies: [...dependencies].sort((a, b) => a.localeCompare(b, 'en')), terms };
 }
 
 // Process-local by design. Refresh all resolutions on additions/removals, even for unchanged importers.
@@ -95,7 +95,7 @@ export function repository(query: string, changed: string[], incremental = true)
   if (incremental) cache = next;
   const affected = new Set(seeds);
   for (const path of affected) for (const importer of reverse.get(path)!) affected.add(importer);
-  const files = [...affected].sort();
+  const files = [...affected].sort((a, b) => a.localeCompare(b, 'en'));
   const tokens = [...new Set([...words(query), ...(query.toLowerCase().match(/[a-z0-9_]+/g) ?? [])])].slice(0, 24);
   const context = paths.map(path => {
     const names = words(path);
