@@ -284,7 +284,7 @@ function Builder({
           repair. No mode permits merging.
         </small>
         {(issue || error) && <small role="alert">{issue || error}</small>}
-        <button className="btn primary" disabled={!!issue}>
+        <button type="submit" className="btn primary" disabled={!!issue}>
           Review draft
         </button>
       </fieldset>

@@ -33,7 +33,8 @@ test('storage failure rolls back intent and event atomically', async () => {
 // Simulate a clean, fixed HEAD in both processes even in a dirty development checkout.
 function fixedGit(cp, sync, revision) {
   const spawn = cp.spawnSync;
-  cp.spawnSync = (command, args, options) => command === 'git'
+  const git = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
+  cp.spawnSync = (command, args, options) => command === git
     ? { status: 0, stdout: args.includes('rev-parse') ? revision : '' }
     : spawn(command, args, options);
   sync();
@@ -96,8 +97,11 @@ test('missing checkpoint, stale and unknown revisions stop before any new work',
   for (const [point, revision, freshness] of [['ready', head, 'current'], ['checkpoint:investigating', 'b'.repeat(40), 'stale'], ['checkpoint:investigating', 'unavailable', 'unknown']]) {
     const id = interrupt(point, revision);
     const before = await mission({ report: id });
-    assert.equal(recovery(id).freshness, freshness);
-    assert.equal(recovery(id).next, 'manual_review');
+    assert.equal(before.events[1].revision, revision);
+    const plan = recovery(id);
+    assert.equal(plan.currentRevision, head);
+    assert.equal(plan.freshness, freshness);
+    assert.equal(plan.next, 'manual_review');
     const report = await mission({ resume: id });
     assert.equal(report.state, 'review_required');
     assert.deepEqual(report.tasks, before.tasks);

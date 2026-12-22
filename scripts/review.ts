@@ -14,7 +14,7 @@ export function payload(d: Binding & Pick<Decision, 'requestId' | 'reviewer' | '
   return Buffer.from(JSON.stringify(['nightguard-review-v1', d.missionId, d.requestId, d.reviewer, d.action, d.base, d.candidate, d.proof, d.expires]));
 }
 export function authenticate(d: Decision, binding: Binding, pinnedKey: string, now = Date.now()) {
-  requireSafe(Object.keys(d).sort().join() === 'action,base,candidate,expires,missionId,proof,requestId,reviewer,signature');
+  requireSafe(Object.keys(d).sort((a, b) => a.localeCompare(b, 'en')).join() === 'action,base,candidate,expires,missionId,proof,requestId,reviewer,signature');
   requireSafe(typeof d.requestId === 'string' && /^[\w-]{1,64}$/.test(d.requestId) && ['approve','deny'].includes(d.action));
   requireSafe(Number.isSafeInteger(d.expires) && d.expires > now && d.expires <= now + 86400000);
   requireSafe(d.missionId === binding.missionId && d.base === binding.base && d.candidate === binding.candidate && d.proof === binding.proof);

@@ -91,6 +91,7 @@ it.each([
   "confirms the %s gate from cursor %i",
   async (mode, cursor, task) => {
     const { user } = await setup(mode, cursor);
+    expect(screen.getByText("Review draft").getAttribute("type")).toBe("submit");
     await user.click(screen.getByText("Approve"));
     expect(screen.getByRole("dialog").textContent).toContain(
       `Approval target: ${task}.`,
